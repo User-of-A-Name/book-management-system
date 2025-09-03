@@ -1,0 +1,2 @@
+# A CLI book-tracking application written in rust
+# 
