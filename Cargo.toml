@@ -3,7 +3,9 @@ name = "book_management_system"
 version = "0.1.0"
 edition = "2024"
 readme = "README.md"
+
 [dependencies]
+clap = { version = "4.5.47", features = ["derive"] }
 
 [profile.release]
 lto = true
@@ -11,3 +13,7 @@ strip = true
 opt-level = 3
 panic = "abort"
 codegen-units = 1
+
+[[bin]]
+name = "book"
+path = "src/main.rs"
