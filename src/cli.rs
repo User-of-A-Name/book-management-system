@@ -1,18 +1,17 @@
 use clap::{Parser, value_parser};
 
-#[derive(Parser, Debug)]
+#[derive(Parser, Debug, Clone)]
 pub enum CliArguments {
     Add {
-        #[arg(short, long)]
         name: String,
         #[arg(short, long)]
-        category: Option<String>,
+        category: String,
         #[arg(short, long)]
-        author: Option<String>,
+        author: String,
         #[arg(short, long, value_parser = value_parser!(u8).range(0..11))]
-        rating: Option<u8>,
+        rating: u8,
         #[arg(short, long)]
-        is_read: bool,
+        finished: bool,
     },
     Delete {
         name: String,
@@ -20,15 +19,15 @@ pub enum CliArguments {
     Mutate {
         mutate_book_name: String,
         #[arg(short, long)]
-        name: Option<String>,
+        name: String,
         #[arg(short, long)]
-        category: Option<String>,
+        category: String,
         #[arg(short, long)]
-        author: Option<String>,
+        author: String,
         #[arg(short, long, value_parser = value_parser!(u8).range(0..11))]
-        rating: Option<u8>,
+        rating: u8,
         #[arg(short, long)]
-        is_read: bool,
+        finished: bool,
         #[arg(short, long)]
         override_none: bool,
     },
