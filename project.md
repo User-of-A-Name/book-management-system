@@ -12,13 +12,13 @@
 
 ### Tools:
 - ##### Rust
-- ##### Sqlite
-- ##### SQLx?
+- ##### Postgres
+- ##### SQLx
 - ##### Clap (CLI Argument Parser)
 
 ### Plan:
 - ##### Create the CLI part with Clap first
-- ##### Then Use a ORM with Sqlite for persistence
+- ##### Then Use a ORM(SQLx) with Postgres for persistence
 - ##### Continue from there
 <center>
 
