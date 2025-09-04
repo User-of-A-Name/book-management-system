@@ -1,4 +1,8 @@
-use sqlx::{Row, postgres::PgRow};
+use std::error::Error;
+
+use crate::config::*;
+use sqlx::{Pool, Postgres, Row, postgres::PgRow, query};
+
 #[derive(Debug)]
 pub struct Book {
     name: String,
@@ -8,7 +12,7 @@ pub struct Book {
     finished: bool,
 }
 impl Book {
-    pub fn from_query(query: Vec<PgRow>) -> Vec<Self> {
+    pub async fn from_query(query: Vec<PgRow>) -> Vec<Self> {
         let mut books: Vec<Self> = Vec::with_capacity(query.len());
         for book in query {
             let name: String = book.get("name");
@@ -26,5 +30,10 @@ impl Book {
             });
         }
         books
+    }
+    pub async fn migrate(pool: Pool<Postgres>) -> Result<(), Box<dyn Error>> {
+        query(BOOK_RESET).execute(&pool).await?;
+        query(BOOK_CREATE).execute(&pool).await?;
+        Ok(())
     }
 }
