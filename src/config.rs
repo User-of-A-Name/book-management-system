@@ -1,5 +1,5 @@
 pub const DATABASE_URL: &str = "postgresql://postgres:2012@localhost:5432/books";
-pub const DATABASE_RESET: &str = "drop table books";
+pub const DATABASE_RESET: &str = "drop table books;";
 pub const BOOK_CREATE: &str = "
 create table if not exists books (
     name varchar(255) primary key not null,
@@ -9,5 +9,6 @@ create table if not exists books (
     finished boolean not null
 );";
 pub const BOOK_ADD: &str = "
-insert into books values ($1, $2, $3, $4, $5)
-";
+insert into books values ($1, $2, $3, $4, $5);";
+pub const BOOK_DELETE: &str = "
+delete from books where name = $1;";

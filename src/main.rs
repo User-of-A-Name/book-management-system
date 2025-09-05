@@ -48,13 +48,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let cli_args = CliArguments::parse();
 
-    let book = Book::from_cli_args(&cli_args);
     match cli_args {
         CliArguments::Clear => database_manager.clear_database().await?,
         CliArguments::Add { .. } => {
+            let book = Book::from_cli_args(&cli_args);
             database_manager.add_book(book.as_ref().unwrap()).await?;
-            println!("{:#?}", book.as_ref().unwrap());
         }
+        CliArguments::Delete { name } => database_manager.delete_book(&name).await?,
         _ => {}
     }
 
@@ -78,5 +78,8 @@ echo "----------------------------------------------------" &&
 ./book mutate -h &&
 echo "----------------------------------------------------" &&
 ./book list -h &&
-echo "----------------------------------------------------"
+echo "----------------------------------------------------" &&
+./book find -h &&
+echo "----------------------------------------------------" &&
+./book clear -h  
 */

@@ -1,6 +1,6 @@
 use crate::{
     book::Book,
-    config::{BOOK_ADD, BOOK_CREATE, DATABASE_RESET},
+    config::{BOOK_ADD, BOOK_CREATE, BOOK_DELETE, DATABASE_RESET},
 };
 use sqlx::{Pool, Postgres, query};
 use std::error::Error;
@@ -33,6 +33,13 @@ impl DatabaseManager {
             .bind(book.author.clone())
             .bind(i32::from(book.rating))
             .bind(book.finished)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+    pub async fn delete_book(&self, book_name: &str) -> Result<(), Box<dyn Error>> {
+        query(BOOK_DELETE)
+            .bind(book_name)
             .execute(&self.pool)
             .await?;
         Ok(())
