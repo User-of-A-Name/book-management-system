@@ -51,6 +51,18 @@ async fn main() -> Result<(), Box<dyn Error>> {
         CliArguments::List { verbose, limit } => {
             database_manager.list_books(verbose, limit).await?;
         }
+        CliArguments::Mutate {
+            mutate_book_name,
+            name,
+            category,
+            author,
+            rating,
+            finished,
+        } => {
+            database_manager
+                .mutate_book(mutate_book_name, name, category, author, rating, finished)
+                .await?;
+        }
         _ => {}
     }
 

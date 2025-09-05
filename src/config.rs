@@ -15,3 +15,12 @@ delete from books where name = $1;";
 pub const BOOK_LIST: &str = "
 select * from books
 ";
+pub const BOOK_MUTATE: &str = "
+update books
+    set name = $1,
+        category = $2,
+        author = $3,
+        rating = $4,
+        finished = $5
+    where name = $6;
+";

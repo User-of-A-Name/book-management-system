@@ -1,6 +1,8 @@
 use crate::{
     book::Book,
-    config::{BOOK_ADD, BOOK_CREATE, BOOK_DELETE, BOOK_LIST, DATABASE_RESET, DATABASE_URL},
+    config::{
+        BOOK_ADD, BOOK_CREATE, BOOK_DELETE, BOOK_LIST, BOOK_MUTATE, DATABASE_RESET, DATABASE_URL,
+    },
 };
 use sqlx::{Pool, Postgres, Row as _, postgres::PgPoolOptions, query};
 use std::error::Error;
@@ -78,6 +80,26 @@ impl DatabaseManager {
                 println!("{name}");
             }
         }
+        Ok(())
+    }
+    pub async fn mutate_book(
+        &self,
+        mutate_book_name: String,
+        name: String,
+        category: String,
+        author: String,
+        rating: u8,
+        finished: bool,
+    ) -> Result<(), Box<dyn Error>> {
+        query(BOOK_MUTATE)
+            .bind(name)
+            .bind(category)
+            .bind(author)
+            .bind(i32::from(rating))
+            .bind(finished)
+            .bind(mutate_book_name)
+            .execute(&self.pool)
+            .await?;
         Ok(())
     }
 }
