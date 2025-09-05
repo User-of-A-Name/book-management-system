@@ -12,3 +12,6 @@ pub const BOOK_ADD: &str = "
 insert into books values ($1, $2, $3, $4, $5);";
 pub const BOOK_DELETE: &str = "
 delete from books where name = $1;";
+pub const BOOK_LIST: &str = "
+select * from books
+";

@@ -33,11 +33,7 @@ pub enum CliArguments {
         #[arg(short, long)]
         detailed: bool,
         #[arg(short, long)]
-        group_by_category: bool,
-        #[arg(short, long)]
-        sort_by_preference: bool,
-        #[arg(short, long)]
-        limit: Option<u64>,
+        limit: Option<u32>,
     },
     Find {
         #[arg(short, long)]
