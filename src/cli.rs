@@ -39,4 +39,5 @@ pub enum CliArguments {
         #[arg(short, long)]
         limit: Option<u64>,
     },
+    Clear,
 }

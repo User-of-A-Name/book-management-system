@@ -2,6 +2,7 @@
 mod book;
 mod cli;
 mod config;
+mod database;
 
 use std::error::Error;
 
@@ -9,6 +10,7 @@ use book::Book;
 use clap::Parser;
 use cli::CliArguments;
 use config::DATABASE_URL;
+use database::DatabaseManager;
 use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
@@ -17,11 +19,16 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .max_connections(5)
         .connect(DATABASE_URL)
         .await?;
-    Book::migrate(pool).await?;
+    let database_manager = DatabaseManager::new(pool).await;
+    database_manager.migrate().await?;
 
     let cli_args = CliArguments::parse();
 
-    let book = Book::from_cli_args(cli_args).await;
+    let book = Book::from_cli_args(&cli_args).await;
+    if let CliArguments::Clear = cli_args {
+        database_manager.clear_database().await?;
+    }
+
     if book.is_some() {
         println!("{:#?}", book.unwrap());
     }
