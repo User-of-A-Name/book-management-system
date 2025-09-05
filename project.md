@@ -19,6 +19,7 @@
 ### Plan:
 - ##### Create the CLI part with Clap first
 - ##### Then Use a ORM(SQLx) with Postgres for persistence
+- ##### Start adding support for commands
 - ##### Continue from there
 <center>
 
