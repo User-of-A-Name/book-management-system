@@ -53,26 +53,10 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     Ok(())
 }
-
 /*
-Development Commands (Powershell Only)
+Development Commands
 
-Move EXE:
-del book.exe && move target/debug/book.exe book.exe
-
-Print All Helps:
-echo "----------------------------------------------------" &&
-./book -h &&
-echo "----------------------------------------------------" &&
-./book add -h &&
-echo "----------------------------------------------------" &&
-./book delete -h &&
-echo "----------------------------------------------------" &&
-./book mutate -h &&
-echo "----------------------------------------------------" &&
-./book list -h &&
-echo "----------------------------------------------------" &&
-./book find -h &&
-echo "----------------------------------------------------" &&
-./book clear -h  
+Move executable:
+Windows: del book.exe && move target/debug/book.exe book.ex
+Mac/Linux: rm book && mv target/debug/book book
 */
