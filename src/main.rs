@@ -21,7 +21,7 @@
     clippy::allow_attributes_without_reason,
     clippy::missing_const_for_fn,
     clippy::shadow_reuse,
-    clippy::wildcard_enum_match_arm,
+    clippy::wildcard_enum_match_arm
 )]
 mod book;
 mod cli;
@@ -49,12 +49,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let cli_args = CliArguments::parse();
 
     let book = Book::from_cli_args(&cli_args);
-    if matches!(cli_args, CliArguments::Clear) {
-        database_manager.clear_database().await?;
-    }
-
-    if book.is_some() {
-        println!("{:#?}", book.unwrap());
+    match cli_args {
+        CliArguments::Clear => database_manager.clear_database().await?,
+        CliArguments::Add { .. } => {
+            database_manager.add_book(book.as_ref().unwrap()).await?;
+            println!("{:#?}", book.as_ref().unwrap());
+        }
+        _ => {}
     }
 
     Ok(())

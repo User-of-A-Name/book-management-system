@@ -1,13 +1,13 @@
 use crate::cli::CliArguments;
 use sqlx::{Row as _, postgres::PgRow};
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Book {
-    author: String,
-    category: String,
-    finished: bool,
-    name: String,
-    rating: u8,
+    pub author: String,
+    pub category: String,
+    pub finished: bool,
+    pub name: String,
+    pub rating: u8,
 }
 impl Book {
     pub fn from_query(query: Vec<PgRow>) -> Vec<Self> {
@@ -37,7 +37,8 @@ impl Book {
                 author,
                 rating,
                 finished,
-            } | CliArguments::Mutate {
+            }
+            | CliArguments::Mutate {
                 name,
                 category,
                 author,

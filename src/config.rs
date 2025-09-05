@@ -1,4 +1,4 @@
-pub const DATABASE_URL: &str = "postgresql://postgres:2012@localhost:5432/postgres";
+pub const DATABASE_URL: &str = "postgresql://postgres:2012@localhost:5432/books";
 pub const DATABASE_RESET: &str = "drop table books";
 pub const BOOK_CREATE: &str = "
 create table if not exists books (
@@ -8,3 +8,6 @@ create table if not exists books (
     rating integer not null check(rating >= 0 and rating <= 10),
     finished boolean not null
 );";
+pub const BOOK_ADD: &str = "
+insert into books values ($1, $2, $3, $4, $5)
+";

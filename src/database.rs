@@ -1,4 +1,7 @@
-use crate::config::{BOOK_CREATE, DATABASE_RESET};
+use crate::{
+    book::Book,
+    config::{BOOK_ADD, BOOK_CREATE, DATABASE_RESET},
+};
 use sqlx::{Pool, Postgres, query};
 use std::error::Error;
 pub struct DatabaseManager {
@@ -21,6 +24,17 @@ impl DatabaseManager {
     }
     pub async fn clear_database(&self) -> Result<(), Box<dyn Error>> {
         query(DATABASE_RESET).execute(&self.pool).await?;
+        Ok(())
+    }
+    pub async fn add_book(&self, book: &Book) -> Result<(), Box<dyn Error>> {
+        query(BOOK_ADD)
+            .bind(book.name.clone())
+            .bind(book.category.clone())
+            .bind(book.author.clone())
+            .bind(i32::from(book.rating))
+            .bind(book.finished)
+            .execute(&self.pool)
+            .await?;
         Ok(())
     }
 }
