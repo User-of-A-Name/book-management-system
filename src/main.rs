@@ -6,7 +6,6 @@
     clippy::cargo
 )]
 #![allow(
-    dead_code,
     clippy::missing_docs_in_private_items,
     clippy::question_mark_used,
     clippy::std_instead_of_core,
@@ -33,17 +32,11 @@ use std::error::Error;
 use book::Book;
 use clap::Parser as _;
 use cli::CliArguments;
-use config::DATABASE_URL;
 use database::DatabaseManager;
-use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
-    let pool = PgPoolOptions::new()
-        .max_connections(5)
-        .connect(DATABASE_URL)
-        .await?;
-    let database_manager = DatabaseManager::new(pool);
+    let database_manager = DatabaseManager::default().await?;
     database_manager.migrate().await?;
 
     let cli_args = CliArguments::parse();

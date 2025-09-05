@@ -1,8 +1,8 @@
 use crate::{
     book::Book,
-    config::{BOOK_ADD, BOOK_CREATE, BOOK_DELETE, DATABASE_RESET},
+    config::{BOOK_ADD, BOOK_CREATE, BOOK_DELETE, DATABASE_RESET, DATABASE_URL},
 };
-use sqlx::{Pool, Postgres, query};
+use sqlx::{Pool, Postgres, postgres::PgPoolOptions, query};
 use std::error::Error;
 pub struct DatabaseManager {
     pool: Pool<Postgres>,
@@ -43,5 +43,13 @@ impl DatabaseManager {
             .execute(&self.pool)
             .await?;
         Ok(())
+    }
+    pub async fn default() -> Result<Self, Box<dyn Error>> {
+        let pool = PgPoolOptions::new()
+            .max_connections(5)
+            .connect(DATABASE_URL)
+            .await?;
+
+        Ok(Self::new(pool))
     }
 }
