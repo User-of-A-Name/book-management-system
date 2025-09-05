@@ -48,8 +48,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
             database_manager.add_book(book.as_ref().unwrap()).await?;
         }
         CliArguments::Delete { name } => database_manager.delete_book(&name).await?,
-        CliArguments::List { detailed, limit } => {
-            database_manager.list_books(detailed, limit).await?;
+        CliArguments::List { verbose, limit } => {
+            database_manager.list_books(verbose, limit).await?;
         }
         _ => {}
     }

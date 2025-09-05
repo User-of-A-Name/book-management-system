@@ -54,7 +54,7 @@ impl DatabaseManager {
     }
     pub async fn list_books(
         &self,
-        detailed: bool,
+        verbose: bool,
         limit: Option<u32>,
     ) -> Result<(), Box<dyn Error>> {
         let mut books = query(BOOK_LIST).fetch_all(&self.pool).await?;
@@ -65,14 +65,14 @@ impl DatabaseManager {
 
         for book in books {
             let name: String = book.get("name");
-            if detailed {
+            if verbose {
                 let category: String = book.get("category");
                 let author: String = book.get("author");
                 let rating: i32 = book.get("rating");
                 let rating: u8 = rating.try_into().unwrap();
                 let finished: bool = book.get("finished");
                 println!(
-                    "{name}\n\tcategory: {category}\n,\tauthor: {author}\n,\trating: {rating}\n,\tfinished: {finished:}"
+                    "{name}\n  category: {category},\n  author: {author},\n  rating: {rating},\n  finished: {finished}\n"
                 );
             } else {
                 println!("{name}");

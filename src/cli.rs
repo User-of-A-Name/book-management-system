@@ -31,7 +31,7 @@ pub enum CliArguments {
     },
     List {
         #[arg(short, long)]
-        detailed: bool,
+        verbose: bool,
         #[arg(short, long)]
         limit: Option<u32>,
     },
