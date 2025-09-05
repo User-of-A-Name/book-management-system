@@ -8,17 +8,23 @@ use std::error::Error;
 use book::Book;
 use clap::Parser;
 use cli::CliArguments;
-use config::*;
+use config::DATABASE_URL;
 use sqlx::postgres::PgPoolOptions;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
-    let _cli_args = CliArguments::parse();
     let pool = PgPoolOptions::new()
         .max_connections(5)
         .connect(DATABASE_URL)
         .await?;
     Book::migrate(pool).await?;
+
+    let cli_args = CliArguments::parse();
+
+    let book = Book::from_cli_args(cli_args).await;
+    if book.is_some() {
+        println!("{:#?}", book.unwrap());
+    }
 
     Ok(())
 }

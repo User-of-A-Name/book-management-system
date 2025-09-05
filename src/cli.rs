@@ -28,8 +28,6 @@ pub enum CliArguments {
         rating: u8,
         #[arg(short, long)]
         finished: bool,
-        #[arg(short, long)]
-        override_none: bool,
     },
     List {
         #[arg(short, long)]

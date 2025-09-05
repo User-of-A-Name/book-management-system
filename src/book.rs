@@ -1,6 +1,6 @@
 use std::error::Error;
 
-use crate::config::*;
+use crate::{cli::CliArguments, config::BOOK_CREATE};
 use sqlx::{Pool, Postgres, Row, postgres::PgRow, query};
 
 #[derive(Debug)]
@@ -32,8 +32,39 @@ impl Book {
         books
     }
     pub async fn migrate(pool: Pool<Postgres>) -> Result<(), Box<dyn Error>> {
-        query(BOOK_RESET).execute(&pool).await?;
         query(BOOK_CREATE).execute(&pool).await?;
         Ok(())
+    }
+    pub async fn from_cli_args(args: CliArguments) -> Option<Self> {
+        match args {
+            CliArguments::Add {
+                name,
+                category,
+                author,
+                rating,
+                finished,
+            } => Some(Self {
+                name,
+                category,
+                author,
+                rating,
+                finished,
+            }),
+            CliArguments::Mutate {
+                name,
+                category,
+                author,
+                rating,
+                finished,
+                ..
+            } => Some(Self {
+                name,
+                category,
+                author,
+                rating,
+                finished,
+            }),
+            _ => None,
+        }
     }
 }
