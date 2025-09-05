@@ -12,15 +12,15 @@ impl From<Pool<Postgres>> for DatabaseManager {
 }
 
 impl DatabaseManager {
-    pub async fn new(pool: Pool<Postgres>) -> Self {
+    pub fn new(pool: Pool<Postgres>) -> Self {
         Self { pool }
-    }
-    pub async fn clear_database(&self) -> Result<(), Box<dyn Error>> {
-        query(DATABASE_RESET).execute(&self.pool).await?;
-        Ok(())
     }
     pub async fn migrate(&self) -> Result<(), Box<dyn Error>> {
         query(BOOK_CREATE).execute(&self.pool).await?;
+        Ok(())
+    }
+    pub async fn clear_database(&self) -> Result<(), Box<dyn Error>> {
+        query(DATABASE_RESET).execute(&self.pool).await?;
         Ok(())
     }
 }

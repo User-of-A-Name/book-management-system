@@ -1,4 +1,28 @@
-#![allow(dead_code)]
+#![warn(
+    clippy::all,
+    clippy::restriction,
+    clippy::pedantic,
+    clippy::nursery,
+    clippy::cargo
+)]
+#![allow(
+    dead_code,
+    clippy::missing_docs_in_private_items,
+    clippy::question_mark_used,
+    clippy::std_instead_of_core,
+    clippy::cargo_common_metadata,
+    clippy::blanket_clippy_restriction_lints,
+    clippy::print_stdout,
+    clippy::use_debug,
+    clippy::implicit_return,
+    clippy::unwrap_used,
+    clippy::arbitrary_source_item_ordering,
+    clippy::single_call_fn,
+    clippy::allow_attributes_without_reason,
+    clippy::missing_const_for_fn,
+    clippy::shadow_reuse,
+    clippy::wildcard_enum_match_arm,
+)]
 mod book;
 mod cli;
 mod config;
@@ -7,7 +31,7 @@ mod database;
 use std::error::Error;
 
 use book::Book;
-use clap::Parser;
+use clap::Parser as _;
 use cli::CliArguments;
 use config::DATABASE_URL;
 use database::DatabaseManager;
@@ -19,13 +43,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .max_connections(5)
         .connect(DATABASE_URL)
         .await?;
-    let database_manager = DatabaseManager::new(pool).await;
+    let database_manager = DatabaseManager::new(pool);
     database_manager.migrate().await?;
 
     let cli_args = CliArguments::parse();
 
-    let book = Book::from_cli_args(&cli_args).await;
-    if let CliArguments::Clear = cli_args {
+    let book = Book::from_cli_args(&cli_args);
+    if matches!(cli_args, CliArguments::Clear) {
         database_manager.clear_database().await?;
     }
 

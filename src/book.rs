@@ -1,35 +1,35 @@
 use crate::cli::CliArguments;
-use sqlx::{Row, postgres::PgRow};
+use sqlx::{Row as _, postgres::PgRow};
 
 #[derive(Debug)]
 pub struct Book {
-    name: String,
-    category: String,
     author: String,
-    rating: u8,
+    category: String,
     finished: bool,
+    name: String,
+    rating: u8,
 }
 impl Book {
-    pub async fn from_query(query: Vec<PgRow>) -> Vec<Self> {
+    pub fn from_query(query: Vec<PgRow>) -> Vec<Self> {
         let mut books: Vec<Self> = Vec::with_capacity(query.len());
         for book in query {
             let name: String = book.get("name");
             let category: String = book.get("category");
             let author: String = book.get("author");
             let rating: i32 = book.get("rating");
-            let rating: u8 = rating as u8;
+            let rating: u8 = rating.try_into().unwrap();
             let finished: bool = book.get("finished");
             books.push(Self {
-                name,
-                category,
                 author,
-                rating,
+                category,
                 finished,
+                name,
+                rating,
             });
         }
         books
     }
-    pub async fn from_cli_args(args: &CliArguments) -> Option<Self> {
+    pub fn from_cli_args(args: &CliArguments) -> Option<Self> {
         match args.clone() {
             CliArguments::Add {
                 name,
@@ -37,14 +37,7 @@ impl Book {
                 author,
                 rating,
                 finished,
-            } => Some(Self {
-                name,
-                category,
-                author,
-                rating,
-                finished,
-            }),
-            CliArguments::Mutate {
+            } | CliArguments::Mutate {
                 name,
                 category,
                 author,
@@ -52,11 +45,11 @@ impl Book {
                 finished,
                 ..
             } => Some(Self {
-                name,
-                category,
                 author,
-                rating,
+                category,
                 finished,
+                name,
+                rating,
             }),
             _ => None,
         }
