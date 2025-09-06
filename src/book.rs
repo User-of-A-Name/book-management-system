@@ -32,7 +32,7 @@ impl Book {
                 name,
                 rating,
             }),
-            _ => None,
+            CliArguments::Delete{ .. } | CliArguments::List{ .. } | CliArguments::Clear => None,
         }
     }
 }

@@ -12,7 +12,6 @@
     clippy::cargo_common_metadata,
     clippy::blanket_clippy_restriction_lints,
     clippy::print_stdout,
-    clippy::use_debug,
     clippy::implicit_return,
     clippy::unwrap_used,
     clippy::arbitrary_source_item_ordering,
@@ -20,7 +19,6 @@
     clippy::allow_attributes_without_reason,
     clippy::missing_const_for_fn,
     clippy::shadow_reuse,
-    clippy::wildcard_enum_match_arm
 )]
 mod book;
 mod cli;
