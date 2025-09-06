@@ -35,17 +35,5 @@ pub enum CliArguments {
         #[arg(short, long)]
         limit: Option<u32>,
     },
-    Find {
-        #[arg(short, long)]
-        name: Option<String>,
-        #[arg(short, long)]
-        category: Option<String>,
-        #[arg(short, long)]
-        author: Option<String>,
-        #[arg(short, long, value_parser = value_parser!(u8).range(0..11))]
-        rating: Option<u8>,
-        #[arg(short, long)]
-        is_read: bool,
-    },
     Clear,
 }

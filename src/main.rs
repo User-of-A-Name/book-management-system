@@ -63,7 +63,6 @@ async fn main() -> Result<(), Box<dyn Error>> {
                 .mutate_book(mutate_book_name, name, category, author, rating, finished)
                 .await?;
         }
-        _ => {}
     }
 
     Ok(())
