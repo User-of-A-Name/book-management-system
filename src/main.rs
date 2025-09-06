@@ -67,10 +67,3 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     Ok(())
 }
-/*
-Development Commands
-
-Move executable:
-Windows: del book.exe && move target/debug/book.exe book.ex
-Mac/Linux: rm book && mv target/debug/book book
-*/
